@@ -1,0 +1,10 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct web access to hidden files (.env, .git, etc.) and sensitive directories
+    RewriteRule ^\. - [F,L]
+    RewriteRule ^config(/|$) - [F,L,NC]
+    RewriteRule ^(database\.sql|readme\.md)$ - [F,L,NC]
+</IfModule>
